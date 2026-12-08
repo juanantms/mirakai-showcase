@@ -54,21 +54,20 @@ Proyecto individual, de principio a fin: **análisis de requisitos, diseño de l
 ## 🏗️ Arquitectura
 
 ```mermaid
-flowchart LR
+flowchart TB
   web["PWA · React<br/>Vercel"]
   api["API · FastAPI<br/>Vercel"]
   subgraph sb["Supabase · UE"]
+    direction LR
     auth["Auth"]
     storage["Storage"]
     db[("PostgreSQL<br/>RLS · pg_cron")]
   end
-  web -- "inicio de sesión" --> auth
-  web -- "archivos" --> storage
   web -- "HTTPS + JWT" --> api
-  api -- "verifica JWT (JWKS)" --> auth
+  web -- "sesión" --> auth
+  web -- "archivos" --> storage
+  api -- "verifica JWT" --> auth
   api -- "SQL como el usuario" --> db
-  db -- "tareas programadas" --> api
-  api -. "avisos push" .-> web
 ```
 
 | Capa | Tecnología |
